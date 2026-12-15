@@ -2,8 +2,8 @@
   "id": "wayfair-ops",
   "name": "Wayfair 运营官 · 渠道实例（Wayfair Ops Agent）",
   "version": "1.0.0",
-  "updatedAt": "2026-12-14T18:49:48.311Z",
-  "description": "Wayfair 运营官 · 渠道实例（Wayfair Ops Agent）",
+  "updatedAt": "2026-12-15T12:00:00.000Z",
+  "description": "Wayfair 运营官（美国家居建材大件渠道 · 完整运营 21 模块 · Dropship 批发价制）",
   "entries": [
     {
       "id": "skill",
