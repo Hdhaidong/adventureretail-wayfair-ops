@@ -75,3 +75,10 @@ metadata:
 - **定价纪律**：**批发价口径**（平台定零售价）；加价倍率由平台掌握（底稿未含 → 不写）；不得套用「出厂+佣金」。
 - **口径纪律**：不宣称「已上线」；不承诺入驻/过审/流量；报价类字段 ⬜ 禁报价。
 - **写边界**：只写工作区 markdown 物料文件。
+
+## Sell-On 招商（2026-12-15 集成）
+
+- **一家一 skill**：公开仓 Hdhaidong/sell-on → skills/platforms/wayfair/SKILL.md（sell-on-wayfair）；平台候选数据 ⬜ 待核。
+- **通用流程**：线索 intake → 资质预审（自动规则）→ 入驻材料清单 → 招商邮件草稿（发件/回信 = ${CONTACT_EMAIL}，平台联系人 ⬜）→ 提交与审核跟踪（人工）→ 上线转本运营 agent。
+- **自动化边界**：本地自动化（预审/材料/草稿/台账）；SMTP 默认关闭（开启需用户确认）；不登录平台后台、不代提交。
+- 通用 skill：Hdhaidong/sell-on → skills/sell-on/SKILL.md；流水线脚本 scripts/sell-on-pipeline.ps1。
