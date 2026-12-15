@@ -1,7 +1,7 @@
-# Data-fetch helper (Wayfair Ops Agent) — fetch public links -> snapshots + status
+# Data-fetch helper (Platform Ops Agent) — fetch public links -> snapshots + status
 # Usage:
 #   powershell -ExecutionPolicy Bypass -File scripts\fetch-links.ps1
-#   powershell -ExecutionPolicy Bypass -File scripts\fetch-links.ps1 -Links data\links.wayfair.csv -Keyword "storage cabinet"
+#   powershell -ExecutionPolicy Bypass -File scripts\fetch-links.ps1 -Links data\links.<platform>.csv -Keyword "keyword"
 # Compliance: public pages only; no login, no credentials; human confirms robots/ToS before use; low rate.
 param(
   [string]$Links = '',
@@ -10,7 +10,11 @@ param(
 )
 $ErrorActionPreference = 'Continue'
 $root = Split-Path -Parent $PSScriptRoot
-if (-not $Links) { $Links = Join-Path $root 'data\links.wayfair.csv' }
+if (-not $Links) {
+  $c = Get-ChildItem (Join-Path $root 'data') -Filter 'links.*.csv' -ErrorAction SilentlyContinue | Select-Object -First 1
+  if ($c) { $Links = $c.FullName }
+}
+if (-not $Links -or -not (Test-Path $Links)) { Write-Host '[fail] links csv not found (data\links.<platform>.csv)'; exit 1 }
 if (-not $OutDir) { $OutDir = Join-Path $root ('data\snapshots\' + (Get-Date -Format 'yyyy-MM-dd')) }
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
