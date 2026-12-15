@@ -82,3 +82,8 @@ metadata:
 - **通用流程**：线索 intake → 资质预审（自动规则）→ 入驻材料清单 → 招商邮件草稿（发件/回信 = ${CONTACT_EMAIL}，平台联系人 ⬜）→ 提交与审核跟踪（人工）→ 上线转本运营 agent。
 - **自动化边界**：本地自动化（预审/材料/草稿/台账）；SMTP 默认关闭（开启需用户确认）；不登录平台后台、不代提交。
 - 通用 skill：Hdhaidong/sell-on → skills/sell-on/SKILL.md；流水线脚本 scripts/sell-on-pipeline.ps1。
+
+## 数据抓取（2026-12-15）
+
+- 链接清单：data/links.wayfair.csv（candidate，需人工核实）；抓取脚本：scripts/fetch-links.ps1（公开页 → snapshots + status.csv；低频/无登录）。
+- 规则：抓到的 raw HTML 仅作为来源材料，事实必须带 URL + 抓取日期；不得凭记忆补全；robots/条款由人工确认。

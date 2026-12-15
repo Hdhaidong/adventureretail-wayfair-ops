@@ -1,0 +1,8 @@
+id,label,url,use,status,note
+wayfair-home,Wayfair 首页,https://www.wayfair.com/,平台公共页,candidate,需人工核实
+wayfair-partner-home,Wayfair Partner Home,https://partners.wayfair.com/,供应商门户（登录后）,candidate,入口待核实；需账号登录
+wayfair-search,Wayfair 搜索,https://www.wayfair.com/keyword.php?keyword={keyword},关键词/竞品检索（模板：{keyword} 替换为词）,candidate,抓取前人工确认 robots/条款
+wayfair-sale,Wayfair 促销页,https://www.wayfair.com/sale/,促销与价格观察,candidate,需人工核实
+wayfair-furniture,Wayfair 家具类目,https://www.wayfair.com/furniture/,类目/竞品观察,candidate,需人工核实
+wayfair-returns,Wayfair 退货政策,https://www.wayfair.com/help/returns/,退货口径复核,candidate,页面地址待核实
+wayfair-help,Wayfair 帮助中心,https://www.wayfair.com/help/,规则与 FAQ,candidate,需人工核实

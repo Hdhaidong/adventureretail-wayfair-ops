@@ -42,3 +42,16 @@ Wayfair 大促日历 / CastleGate 入仓费率与清单 / Partner Home 口径 / 
 半自动（不注册/不进 Partner Home/不投放/不持凭据，后台操作写人工执行清单）；批发价制不得套用佣金制口径；数据纪律（来源+核验日期+UNVERIFIED 显式）；不宣称已上线；写边界仅工作区 markdown。
 
 **公开发布 · 可自行下载 · 未签名（无代码签名证书）**
+
+## 直接运行（发给客户）
+
+1. 解压本包 → 双击 START.cmd（或 kernel\desktop\AdventureRetailAgent.cmd）。
+2. 前置：Windows + PowerShell；PI CLI（安装命令：powershell -c "irm https://pi.dev/install.ps1 | iex"）与 Node ≥ 22.19；模型通道在 PI 里 /login 或本地代理。
+3. 首次启动先运行 kernel\install-ar-agent.ps1 检查依赖与挂载。
+
+## 数据抓取（接入链接）
+
+- 链接清单：data\links.wayfair.csv（平台首页/搜索模板/帮助/退货等；**全部标 candidate，使用前人工核实**）。
+- 抓取：powershell -ExecutionPolicy Bypass -File scripts\fetch-links.ps1 -Links data\links.wayfair.csv -Keyword "storage cabinet"
+  - 输出：data\snapshots\<日期>\<id>.html + status.csv（http/字节/时间）；只抓公开页、低频、无登录、无凭据。
+  - 数据纪律：抓到的原始 HTML 不直接当结论；每条事实带来源 URL + 抓取日期；解析/结论由 agent 按 SKILL 输出。
